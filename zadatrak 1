@@ -1,0 +1,59 @@
+#define cled 12
+#define zled 11
+#define zeled 10
+#define t1 2
+#define t2 3
+
+bool st1;
+bool st2;
+
+void setup()
+{
+ Serial.begin(9600);
+ 
+  
+  pinMode (cled, OUTPUT);
+  pinMode (zled, OUTPUT);
+  pinMode (zeled, OUTPUT);
+  pinMode (t1, INPUT_PULLUP);
+  pinMode (t2, INPUT_PULLUP);
+  
+  
+  digitalWrite (cled, LOW);
+  digitalWrite (zled, LOW);
+  digitalWrite (zeled, LOW);
+  
+  Serial.println("-------POČETAK-------");
+}
+
+void loop()
+{
+  st1 = digitalRead(t1);
+  st2 = digitalRead(t2);
+  
+  Serial.print("Tipkalo 1:");
+  Serial.println(st1);
+  Serial.print("Tipkalo 2:");
+  Serial.println(st2);
+  
+  if (st1 == LOW && st2 == LOW){
+    digitalWrite (zeled, HIGH);
+    digitalWrite (cled, LOW);
+    digitalWrite (zled, LOW);
+     Serial.println("stroj radi");
+    }
+  else if (st1 == LOW || st2 == LOW){
+     digitalWrite (zled, HIGH);
+     digitalWrite (cled, LOW);
+     digitalWrite (zeled, LOW);
+     Serial.println("upozorenje");
+    }
+  else {
+     digitalWrite (cled, HIGH);
+     digitalWrite (zled, LOW);
+     digitalWrite (zeled, LOW);
+     Serial.println("stroj čeka");
+    }
+    
+  delay(250);
+}
